@@ -144,6 +144,7 @@ bool CGFontGetGlyphsForUnichars(CGFontRef, unichar[], CGGlyph[], size_t);
 
 static void drawUnistr(CGContextRef ctx, ui_font_t *font, unichar *str,
                        u_int len, int x, int y) {
+  int orig_x = x;
   CGGlyph glyphs_buf[len];
   CGGlyph *glyphs;
 
@@ -224,7 +225,7 @@ static void drawUnistr(CGContextRef ctx, ui_font_t *font, unichar *str,
     int gap = font->double_draw_gap;
 
     font->double_draw_gap = 0;
-    drawUnistr(ctx, font, str, len, x + font->double_draw_gap, y);
+    drawUnistr(ctx, font, str, len, orig_x + gap, y);
     font->double_draw_gap = gap;
   }
 }
@@ -1731,7 +1732,10 @@ u_int cocoa_font_get_advance(CGFontRef cg_font, u_int fontsize, int size_attr,
     fontsize *= 2;
   }
 
-  return advance * fontsize / CGFontGetUnitsPerEm(cg_font);
+  u_int width = advance * fontsize / CGFontGetUnitsPerEm(cg_font);
+
+  /* DOUBLE_WIDTH scales the already rounded glyph positions horizontally. */
+  return size_attr == DOUBLE_WIDTH ? width * 2 : width;
 }
 
 void cocoa_clipboard_own(MLTermView *view) {

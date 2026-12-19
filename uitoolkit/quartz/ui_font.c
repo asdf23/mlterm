@@ -209,7 +209,8 @@ ui_font_t *ui_font_new(Display *display, vt_font_t id, int size_attr, ui_type_en
      */
     font->is_var_col_width = font->is_proportional = 1;
   } else if (font_present & FONT_VAR_WIDTH) {
-    font->is_var_col_width = 1;
+    /* Both measurement and drawing must use the font's glyph advances. */
+    font->is_var_col_width = font->is_proportional = 1;
   }
 
   if (font_present & FONT_VERTICAL) {

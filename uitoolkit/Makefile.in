@@ -76,6 +76,15 @@ all: $(LIBNAME).a
 
 debug: $(LIBNAME).a
 
+# Run after building the project. FONT_TEST_ARGS can select an installed font.
+.PHONY: test-quartz-font
+test-quartz-font: $(LIBNAME).a
+	test "@GUI@" = quartz && test "@COCOAOBJ@" = cocoa.o
+	$(LIBTOOL_LINK) $(CFLAGS) -o test-font $(top_srcdir)/uitoolkit/quartz/test_font.m \
+		$(LIBNAME).a ../vtemu/libmlterm@TRUECOLOR_TAG@.a ../vtemu/@LMLTERM_CORE@ \
+		@LMEF@ @LPOBL@ -framework Cocoa
+	./test-font $(FONT_TEST_ARGS)
+
 # If winrs.o is archived to libuitoolkit.a, connect dialog is not shown correctly.
 $(LIBNAME).a: $(OBJ) $(RSOBJ_@GUI@)
 	$(LIBTOOL_LINK) -o $(LIBNAME).a $(OBJ:.o=.lo)
@@ -107,7 +116,7 @@ wc:
 	find . -name "*.[ch]" -a \! -name "test_*" | xargs wc -l
 
 clean:
-	rm -rf *.a *.la $(OBJ) $(OBJ:.o=.lo) $(RSOBJ_win32) mlterm-icon-win32.ico .libs
+	rm -rf *.a *.la $(OBJ) $(OBJ:.o=.lo) $(RSOBJ_win32) mlterm-icon-win32.ico test-font .libs
 
 distclean: clean
 	rm -f Makefile

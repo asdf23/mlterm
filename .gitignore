@@ -4,6 +4,8 @@ aclocal-rm.m4.diff
 encodefilter/util/src
 man1
 script/config.guesssub.sh
+/build/
+/uitoolkit/test-font
 tool/mlconfig/po/ar.gmo
 tool/mlconfig/po/de.gmo
 tool/mlconfig/po/ja.gmo

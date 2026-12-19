@@ -27,6 +27,28 @@ MacOS X/Cocoa support (Experimental)
 
   aafont, vaafont, taafont files are not used.
 
+  (Proportional fonts)
+  Set use_variable_column_width = true in ~/.mlterm/main, and select the
+  font in ~/.mlterm/vfont, for example:
+
+    ISO10646_UCS4_1 = Drew left hand 40
+
+  The font must be installed in macOS. Alternatively, launch with
+  --varwidth=true --deffont="Drew left hand 40".
+  Character positions, cursor movement and selection use glyph widths in
+  this mode. Applications still address logical terminal columns, so tables
+  and full-screen interfaces designed for monospaced fonts may not align.
+
+* Font rendering tests (macOS)
+  After make, run:
+
+    make -C uitoolkit test-quartz-font
+    make -C uitoolkit test-quartz-font FONT_TEST_ARGS='"Drew left hand"'
+
+  These tests compare whole runs with redraws at individual character
+  positions, including fixed columns, variable columns, double-size text
+  and simulated bold. No terminal window is opened.
+
 * Start
   open -a $HOME/mlterm.app
 
