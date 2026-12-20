@@ -1,5 +1,9 @@
 MLTERM - Multi Lingual TERMinal emulator
 
+## Screenshot
+
+![mlterm with variable width font](mltermSS.png)
+
 
 COMPILATION
 ===========
